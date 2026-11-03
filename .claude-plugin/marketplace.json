@@ -1,0 +1,23 @@
+{
+  "name": "wang-junjian-skills",
+  "owner": {
+    "name": "Junjian Wang",
+    "url": "https://github.com/wang-junjian"
+  },
+  "metadata": {
+    "version": "0.1.0",
+    "description": "Agent Skills for research, code audit, documents, web interfaces, privacy and delivery workflows.",
+    "pluginRoot": "./"
+  },
+  "plugins": [
+    {
+      "name": "skill-authoring",
+      "description": "Author, lint and publish Agent Skills that work across Claude Code, Codex, Cursor and the open skills CLI.",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/skill-authoring"
+      ]
+    }
+  ]
+}

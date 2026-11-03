@@ -1,0 +1,23 @@
+{
+  "skill_name": "skill-authoring",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "我写了个技能，但装了之后基本不触发，怎么改？",
+      "expected_output": "Diagnoses the description field first: checks length (150-600 target, 1024 hard limit), presence of 'Use when' clause and real trigger words, and whether it describes what vs when. Proposes a rewritten description. Does not start by rewriting the body.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "帮我把这个仓库整理成能 npx skills add 装的技能市场",
+      "expected_output": "Produces or verifies skills/<name>/SKILL.md layout, a .claude-plugin/marketplace.json with themed plugins (5-8, not one per skill), a generated index.json, and a lint step. Explains the three-layer split rather than dumping a manifest.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "这个 SKILL.md 有 900 行，要不要拆",
+      "expected_output": "Recommends splitting: body over 500 lines competes with the task for context. Proposes references/ decomposition with an explicit 'when to read this' pointer per file, keeps the imperative steps in SKILL.md.",
+      "files": []
+    }
+  ]
+}
