@@ -12,10 +12,10 @@ Claude Code、Codex、Cursor、Gemini CLI 及 75+ 智能体通用。写一次，
 
 ```bash
 # skills CLI 支持的任意智能体
-npx skills add wang-junjian/agent-skills
+npx skills add wang-junjian/skills
 
 # Claude Code
-/plugin marketplace add wang-junjian/agent-skills
+/plugin marketplace add wang-junjian/skills
 /plugin install skill-authoring@wang-junjian-skills
 
 # 本地开发

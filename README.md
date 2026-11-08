@@ -14,10 +14,10 @@ Write once, install anywhere.
 
 ```bash
 # any agent supported by the open skills CLI
-npx skills add wang-junjian/agent-skills
+npx skills add wang-junjian/skills
 
 # Claude Code
-/plugin marketplace add wang-junjian/agent-skills
+/plugin marketplace add wang-junjian/skills
 /plugin install skill-authoring@wang-junjian-skills
 
 # local development

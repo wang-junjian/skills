@@ -2,12 +2,16 @@
 
 ## Repository shape
 
+Naming the repository `skills` matches every major registry (`anthropics/skills`,
+`google/skills`, `openai/skills`), so the path reads `skills/skills/<name>`. The
+outer `skills` is the repo; the inner `skills/` is the container the CLI walks.
+
 ```
-agent-skills/
+skills/                          repository root
 ├── .claude-plugin/
 │   └── marketplace.json         hand-written: which skills ship as which plugin
 ├── index.json                   generated: search and display
-├── skills/
+├── skills/                      container the CLI scans, 3 levels deep
 │   ├── skill-authoring/
 │   │   ├── SKILL.md
 │   │   └── references/

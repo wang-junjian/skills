@@ -7,7 +7,7 @@ build artifact, never a source of truth. Regenerate it in CI, commit the diff.
 
 Usage:
     python3 tools/build_index.py
-    python3 tools/build_index.py --repo wang-junjian/agent-skills --ref main
+    python3 tools/build_index.py --repo wang-junjian/skills --ref main
     python3 tools/build_index.py --check      # fail if index.json is stale
 """
 
