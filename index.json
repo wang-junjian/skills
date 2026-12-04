@@ -10,7 +10,7 @@
       "path": "ai-daily-news",
       "version": "0.1.0",
       "license": "MIT",
-      "entrypoint": ""
+      "entrypoint": "https://raw.githubusercontent.com/wang-junjian/skills/main/skills/ai-daily-news/SKILL.md"
     },
     {
       "name": "ai-research-doc",
@@ -19,7 +19,7 @@
       "path": "ai-research-doc",
       "version": "0.1.0",
       "license": "MIT",
-      "entrypoint": ""
+      "entrypoint": "https://raw.githubusercontent.com/wang-junjian/skills/main/skills/ai-research-doc/SKILL.md"
     },
     {
       "name": "ai-weekly",
@@ -28,7 +28,7 @@
       "path": "ai-weekly",
       "version": "0.1.0",
       "license": "MIT",
-      "entrypoint": ""
+      "entrypoint": "https://raw.githubusercontent.com/wang-junjian/skills/main/skills/ai-weekly/SKILL.md"
     },
     {
       "name": "doc-desensitizer",
@@ -37,7 +37,7 @@
       "path": "doc-desensitizer",
       "version": "0.1.0",
       "license": "MIT",
-      "entrypoint": ""
+      "entrypoint": "https://raw.githubusercontent.com/wang-junjian/skills/main/skills/doc-desensitizer/SKILL.md"
     },
     {
       "name": "okf-knowledge-base",
@@ -46,7 +46,7 @@
       "path": "okf-knowledge-base",
       "version": "0.1.0",
       "license": "MIT",
-      "entrypoint": ""
+      "entrypoint": "https://raw.githubusercontent.com/wang-junjian/skills/main/skills/okf-knowledge-base/SKILL.md"
     },
     {
       "name": "open-source-ai-researcher",
@@ -55,7 +55,7 @@
       "path": "open-source-ai-researcher",
       "version": "0.1.0",
       "license": "MIT",
-      "entrypoint": ""
+      "entrypoint": "https://raw.githubusercontent.com/wang-junjian/skills/main/skills/open-source-ai-researcher/SKILL.md"
     },
     {
       "name": "skill-authoring",
@@ -64,7 +64,7 @@
       "path": "skill-authoring",
       "version": "0.1.0",
       "license": "MIT",
-      "entrypoint": ""
+      "entrypoint": "https://raw.githubusercontent.com/wang-junjian/skills/main/skills/skill-authoring/SKILL.md"
     },
     {
       "name": "web-demo-video",
@@ -73,7 +73,7 @@
       "path": "web-demo-video",
       "version": "0.1.0",
       "license": "MIT",
-      "entrypoint": ""
+      "entrypoint": "https://raw.githubusercontent.com/wang-junjian/skills/main/skills/web-demo-video/SKILL.md"
     }
   ]
 }
