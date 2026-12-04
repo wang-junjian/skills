@@ -20,6 +20,15 @@
       ]
     },
     {
+      "name": "ai-research-doc",
+      "description": "Turn AI research, retrospectives and paper notes into a pixel-consistent, zero-dependency single-file HTML document with enforced SVG charts.",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/ai-research-doc"
+      ]
+    },
+    {
       "name": "skill-authoring",
       "description": "Author, lint and publish Agent Skills that work across Claude Code, Codex, Cursor and the open skills CLI.",
       "source": "./",

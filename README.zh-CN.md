@@ -28,6 +28,7 @@ ln -s "$PWD/skills/skill-authoring" ~/.workbuddy/skills/skill-authoring
 | 技能 | 作用 |
 |---|---|
 | [`ai-daily-news`](skills/ai-daily-news/SKILL.md) | 每日 AI 要闻分类卡片，零依赖单文件 HTML，可离线打开 |
+| [`ai-research-doc`](skills/ai-research-doc/SKILL.md) | 研究 / 复盘 / 论文解读 → 风格强制统一的零依赖单文件 HTML，手写 SVG 图表 |
 | [`ai-weekly`](skills/ai-weekly/SKILL.md) | 按九大主题生成 AI 行业周报，固定 Markdown 模板，可选生成 PDF 与封面 |
 | [`doc-desensitizer`](skills/doc-desensitizer/SKILL.md) | 本地脱敏 / 上传前扫描 / 占位符还原，把内部资料安全地交给外部智能体 |
 | [`okf-knowledge-base`](skills/okf-knowledge-base/SKILL.md) | 从代码库生成 OKF v0.2 知识库，校验链接并渲染离线知识图谱 |

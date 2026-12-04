@@ -30,6 +30,7 @@ ln -s "$PWD/skills/skill-authoring" ~/.workbuddy/skills/skill-authoring
 | Skill | What it does |
 |---|---|
 | [`ai-daily-news`](skills/ai-daily-news/SKILL.md) | Daily AI news as a zero-dependency, offline single-file HTML page of categorized cards |
+| [`ai-research-doc`](skills/ai-research-doc/SKILL.md) | Research, retrospectives and paper notes as a pixel-consistent, zero-dependency single-file HTML with enforced SVG charts |
 | [`ai-weekly`](skills/ai-weekly/SKILL.md) | Weekly AI industry digest with nine themes, a fixed Markdown template and optional PDF cover |
 | [`doc-desensitizer`](skills/doc-desensitizer/SKILL.md) | Local-only sanitize / scan / rehydrate gateway before sharing internal docs with external agents |
 | [`okf-knowledge-base`](skills/okf-knowledge-base/SKILL.md) | Generate OKF v0.2 knowledge bundles from a codebase; validate links and render an offline knowledge graph |
