@@ -19,6 +19,7 @@ npx skills add wang-junjian/skills
 # Claude Code
 /plugin marketplace add wang-junjian/skills
 /plugin install skill-authoring@wang-junjian-skills
+# replace skill-authoring with any skill name from the table below
 
 # local development
 ln -s "$PWD/skills/skill-authoring" ~/.workbuddy/skills/skill-authoring
@@ -28,7 +29,17 @@ ln -s "$PWD/skills/skill-authoring" ~/.workbuddy/skills/skill-authoring
 
 | Skill | What it does |
 |---|---|
+| [`ai-daily-news`](skills/ai-daily-news/SKILL.md) | Daily AI news as a zero-dependency, offline single-file HTML page of categorized cards |
+| [`ai-weekly`](skills/ai-weekly/SKILL.md) | Weekly AI industry digest with nine themes, a fixed Markdown template and optional PDF cover |
+| [`doc-desensitizer`](skills/doc-desensitizer/SKILL.md) | Local-only sanitize / scan / rehydrate gateway before sharing internal docs with external agents |
+| [`okf-knowledge-base`](skills/okf-knowledge-base/SKILL.md) | Generate OKF v0.2 knowledge bundles from a codebase; validate links and render an offline knowledge graph |
+| [`open-source-ai-researcher`](skills/open-source-ai-researcher/SKILL.md) | Turn a GitHub URL into a structured project record (positioning, use cases, dependencies, license) |
 | [`skill-authoring`](skills/skill-authoring/SKILL.md) | Author, lint and publish Agent Skills; set up a marketplace; fix a skill that never triggers |
+| [`web-demo-video`](skills/web-demo-video/SKILL.md) | Headless, reproducible UI demo recordings with optional Chinese narration and subtitles |
+
+Some skills carry optional runtime dependencies (`playwright`, `pyyaml`,
+`reportlab`, `pypdf`). Each `SKILL.md` states its own requirements; the skill
+folders themselves ship no `node_modules` or generated artefacts.
 
 The full machine-readable list is in [`index.json`](index.json), regenerated on
 every build.

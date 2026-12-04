@@ -1,0 +1,9 @@
+# macOS
+.DS_Store
+
+# 本地会话/工具数据，不属于技能本体
+.workbuddy/
+
+# Python
+__pycache__/
+*.pyc

@@ -6,3 +6,6 @@ node_modules/
 
 # local scratch: eval runs belong next to the skill, not in the repo
 *-workspace/
+
+# local workspace notes (session memory), not part of the skill library
+.workbuddy/

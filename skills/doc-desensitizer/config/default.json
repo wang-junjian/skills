@@ -1,0 +1,96 @@
+{
+  "profile": "default",
+  "description": "通用规则：证件号、联系方式、金额。所有 profile 的基础。",
+  "extends": null,
+  "matching": {
+    "longest_first": true,
+    "whitelist_protects": true
+  },
+  "entities": [
+    {
+      "id": "id_card",
+      "type": "IDCARD",
+      "method": "regex",
+      "pattern": "(?<!\\d)[1-9]\\d{5}(?:19|20)\\d{2}(?:0[1-9]|1[0-2])(?:0[1-9]|[12]\\d|3[01])\\d{3}[\\dXx](?!\\d)",
+      "capture": 0,
+      "masking": "placeholder",
+      "full_mask": "***",
+      "placeholder": "[[IDCARD_{n:02d}]]",
+      "priority": 95,
+      "enabled": true,
+      "_note": "masking 改为 full 则输出 *** 且不可逆（不写入映射表）"
+    },
+    {
+      "id": "phone",
+      "type": "PHONE",
+      "method": "regex",
+      "pattern": "(?<!\\d)1[3-9]\\d{9}(?!\\d)",
+      "capture": 0,
+      "masking": "placeholder",
+      "full_mask": "***",
+      "placeholder": "[[PHONE_{n:02d}]]",
+      "priority": 95,
+      "enabled": true
+    },
+    {
+      "id": "email",
+      "type": "EMAIL",
+      "method": "regex",
+      "pattern": "[\\w.+-]+@[\\w-]+\\.[\\w.]+",
+      "capture": 0,
+      "masking": "placeholder",
+      "placeholder": "[[EMAIL_{n:02d}]]",
+      "priority": 90,
+      "enabled": true
+    },
+    {
+      "id": "bank_card",
+      "type": "BANK_CARD",
+      "method": "regex",
+      "pattern": "(?<!\\d)\\d{16,19}(?!\\d)",
+      "capture": 0,
+      "masking": "full",
+      "full_mask": "***",
+      "placeholder": "[[BANK_CARD_{n:02d}]]",
+      "priority": 92,
+      "enabled": false,
+      "_note": "默认关闭：16-19 位纯数字可能误伤合同编号。合同类 profile 中按需开启。"
+    },
+    {
+      "id": "amount",
+      "type": "AMOUNT",
+      "method": "regex",
+      "pattern": "(?:(?:人民币|RMB|rmb|\u00a5|\uffe5)\\s*)?(\\d[\\d,\uff0c]*(?:\\.\\d+)?)\\s*(\u4ebf\u5143|\u767e\u4e07\u5143|\u4e07\u5143|\u5343\u5143|\u4ebf|\u4e07|\u5343|\u5143)",
+      "capture": 0,
+      "masking": "band",
+      "bands": [10000, 100000, 1000000, 10000000, 100000000],
+      "band_labels": ["\u4e07\u7ea7\u4ee5\u4e0b", "\u4e07\u7ea7", "\u5341\u4e07\u7ea7", "\u767e\u4e07\u7ea7", "\u5343\u4e07\u7ea7", "\u4ebf\u7ea7"],
+      "placeholder": "[[AMOUNT_{n:02d}]]",
+      "priority": 80,
+      "enabled": true
+    },
+    {
+      "id": "date",
+      "type": "DATE",
+      "method": "regex",
+      "pattern": "\\d{4}\\s*[-/\u5e74.]\\s*\\d{1,2}\\s*[-/\u6708.]\\s*\\d{1,2}\\s*\u65e5?",
+      "capture": 0,
+      "masking": "placeholder",
+      "placeholder": "[[DATE_{n:02d}]]",
+      "priority": 50,
+      "enabled": false,
+      "_note": "默认关闭：日期对时间线分析很重要。合同类 profile 中开启。"
+    }
+  ],
+  "denylist": {
+    "action": "block",
+    "words_file": "dicts/denylist.txt",
+    "extra_words": [],
+    "scan": ["body", "header", "footer", "comment", "metadata", "filename"]
+  },
+  "whitelist": [],
+  "session": {
+    "scope": "task",
+    "encrypt": false
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "profile": "requirement",
+  "description": "需求文档：项目代号、客户单位、业务指标金额。",
+  "extends": "default",
+  "entities": [
+    {
+      "id": "project",
+      "type": "PROJECT",
+      "method": "dictionary",
+      "source": "dicts/projects.txt",
+      "masking": "placeholder",
+      "placeholder": "[[PROJECT_{n:02d}]]",
+      "priority": 96,
+      "enabled": true
+    },
+    {
+      "id": "org",
+      "type": "ORG",
+      "method": "dictionary",
+      "source": "dicts/orgs.txt",
+      "masking": "placeholder",
+      "placeholder": "[[ORG_{n:02d}]]",
+      "priority": 100,
+      "enabled": true
+    },
+    {
+      "id": "person",
+      "type": "PERSON",
+      "method": "dictionary",
+      "source": "dicts/persons.txt",
+      "masking": "placeholder",
+      "placeholder": "[[PERSON_{n:02d}]]",
+      "priority": 98,
+      "enabled": true
+    }
+  ],
+  "denylist": {
+    "action": "block",
+    "words_file": "dicts/denylist.txt",
+    "extra_words": [],
+    "scan": ["body", "header", "footer", "comment", "metadata", "filename"]
+  },
+  "whitelist": []
+}

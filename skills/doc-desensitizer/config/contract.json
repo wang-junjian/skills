@@ -1,0 +1,71 @@
+{
+  "profile": "contract",
+  "description": "合同类：公司名、领导姓名、项目代号、银行账号、日期；金额保形分档。",
+  "extends": "default",
+  "entities": [
+    {
+      "id": "org",
+      "type": "ORG",
+      "method": "dictionary",
+      "source": "dicts/orgs.txt",
+      "masking": "placeholder",
+      "placeholder": "[[ORG_{n:02d}]]",
+      "priority": 100,
+      "enabled": true
+    },
+    {
+      "id": "person",
+      "type": "PERSON",
+      "method": "dictionary",
+      "source": "dicts/persons.txt",
+      "masking": "placeholder",
+      "placeholder": "[[PERSON_{n:02d}]]",
+      "priority": 98,
+      "enabled": true
+    },
+    {
+      "id": "project",
+      "type": "PROJECT",
+      "method": "dictionary",
+      "source": "dicts/projects.txt",
+      "masking": "placeholder",
+      "placeholder": "[[PROJECT_{n:02d}]]",
+      "priority": 96,
+      "enabled": true
+    },
+    {
+      "id": "bank_card",
+      "type": "BANK_CARD",
+      "method": "regex",
+      "pattern": "(?<!\\d)\\d{16,19}(?!\\d)",
+      "capture": 0,
+      "masking": "placeholder",
+      "full_mask": "***",
+      "placeholder": "[[BANK_CARD_{n:02d}]]",
+      "priority": 92,
+      "enabled": true
+    },
+    {
+      "id": "date",
+      "type": "DATE",
+      "method": "regex",
+      "pattern": "\\d{4}\\s*[-/年.]\\s*\\d{1,2}\\s*[-/月.]\\s*\\d{1,2}\\s*日?",
+      "capture": 0,
+      "masking": "placeholder",
+      "placeholder": "[[DATE_{n:02d}]]",
+      "priority": 50,
+      "enabled": true
+    }
+  ],
+  "denylist": {
+    "action": "block",
+    "words_file": "dicts/denylist.txt",
+    "extra_words": [],
+    "scan": ["body", "header", "footer", "comment", "metadata", "filename"]
+  },
+  "whitelist": [
+    "中国人民银行",
+    "中国银行保险监督管理委员会",
+    "中华人民共和国"
+  ]
+}

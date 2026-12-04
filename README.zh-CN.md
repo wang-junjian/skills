@@ -17,6 +17,7 @@ npx skills add wang-junjian/skills
 # Claude Code
 /plugin marketplace add wang-junjian/skills
 /plugin install skill-authoring@wang-junjian-skills
+# 把 skill-authoring 换成下表任意技能名
 
 # 本地开发
 ln -s "$PWD/skills/skill-authoring" ~/.workbuddy/skills/skill-authoring
@@ -26,7 +27,17 @@ ln -s "$PWD/skills/skill-authoring" ~/.workbuddy/skills/skill-authoring
 
 | 技能 | 作用 |
 |---|---|
+| [`ai-daily-news`](skills/ai-daily-news/SKILL.md) | 每日 AI 要闻分类卡片，零依赖单文件 HTML，可离线打开 |
+| [`ai-weekly`](skills/ai-weekly/SKILL.md) | 按九大主题生成 AI 行业周报，固定 Markdown 模板，可选生成 PDF 与封面 |
+| [`doc-desensitizer`](skills/doc-desensitizer/SKILL.md) | 本地脱敏 / 上传前扫描 / 占位符还原，把内部资料安全地交给外部智能体 |
+| [`okf-knowledge-base`](skills/okf-knowledge-base/SKILL.md) | 从代码库生成 OKF v0.2 知识库，校验链接并渲染离线知识图谱 |
+| [`open-source-ai-researcher`](skills/open-source-ai-researcher/SKILL.md) | 输入 GitHub URL，输出结构化项目档案（定位、场景、依赖、许可证） |
 | [`skill-authoring`](skills/skill-authoring/SKILL.md) | 创作、校验、发布 Agent Skills；搭建 marketplace；修复「装了但不触发」的技能 |
+| [`web-demo-video`](skills/web-demo-video/SKILL.md) | 无窗口、可复现的网页操作录屏，可选中文旁白与字幕 |
+
+部分技能带可选运行依赖（`playwright`、`pyyaml`、`reportlab`、`pypdf`），
+每个 `SKILL.md` 里写明自己的环境要求；技能目录本身不含 `node_modules`
+或生成产物。
 
 机器可读的完整清单在 [`index.json`](index.json)，每次构建重新生成。
 

@@ -11,12 +11,66 @@
   },
   "plugins": [
     {
+      "name": "ai-daily-news",
+      "description": "Generate a daily AI news digest as a zero-dependency, offline-ready single-file HTML page of categorized cards, each linking to one independent report.",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/ai-daily-news"
+      ]
+    },
+    {
       "name": "skill-authoring",
       "description": "Author, lint and publish Agent Skills that work across Claude Code, Codex, Cursor and the open skills CLI.",
       "source": "./",
       "strict": false,
       "skills": [
         "./skills/skill-authoring"
+      ]
+    },
+    {
+      "name": "ai-weekly",
+      "description": "Generate a structured weekly AI industry digest with nine fixed themes, a Markdown template and optional PDF cover.",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/ai-weekly"
+      ]
+    },
+    {
+      "name": "doc-desensitizer",
+      "description": "Local-only sanitize, scan and rehydrate gateway for sharing contracts, minutes and requirements with external agents.",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/doc-desensitizer"
+      ]
+    },
+    {
+      "name": "okf-knowledge-base",
+      "description": "Generate Open Knowledge Format (OKF) v0.2 knowledge bundles from any codebase, with validation and an offline knowledge graph.",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/okf-knowledge-base"
+      ]
+    },
+    {
+      "name": "open-source-ai-researcher",
+      "description": "Research an open-source AI project from a GitHub URL and produce a structured project record.",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/open-source-ai-researcher"
+      ]
+    },
+    {
+      "name": "web-demo-video",
+      "description": "Record reproducible, headless web UI demo videos with optional Chinese narration and subtitles.",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/web-demo-video"
       ]
     }
   ]

@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<title>取景棚 · 最小骨架</title>
+<!--
+  取景棚最小骨架。用法见 references/studio.md。
+
+  录制：把场景写进 --url，动作脚本只负责 play()，**不要在这里 goto**
+        node capture.mjs --url "http://127.0.0.1:3112/index.html?scene=chat" --script ./actions.mjs ...
+  自检：?scene=chat&t=0.6  直接落在 60% 帧位，静态截图
+-->
+<style>
+  :root{
+    --ink:#e9e7e2; --dim:#9c9a95; --line:#2a2a2c; --bg:#0e0e10;
+    --accent:#c8452f;               /* 与目标站点主色一致，别用另一套配色 */
+    --mono:"SF Mono",ui-monospace,Menlo,monospace;
+    --sans:-apple-system,"PingFang SC","Hiragino Sans GB",sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{width:1920px;height:1080px;overflow:hidden;background:var(--bg);
+    font-family:var(--sans);color:var(--ink)}
+
+  /* 舞台：保帧动画挂在这里。0.45% 的缩放肉眼不可见，但每帧都产生新像素，
+     让 headless screencast 不会因为「画面没变」而停止推帧。 */
+  #stage{position:relative;width:1920px;height:1080px;transform-origin:50% 50%}
+  #stage.playing{animation:breathe var(--breathe,16s) linear forwards}
+  @keyframes breathe{from{transform:scale(1)}to{transform:scale(1.0045)}}
+
+  /* 静态截图模式：关掉所有过渡，截图不用等 */
+  .no-anim *,.no-anim *::before,.no-anim *::after{
+    transition:none!important;animation:none!important}
+
+  /* 取景棚的「光标」是场景自己画的，隐藏采集器注入的白箭头 */
+  [data-cap-cursor]{display:none!important}
+
+  /* 默认全隐藏，由 steps 逐个放出来 */
+  .in{opacity:1!important;transform:none!important}
+  .fade{opacity:0;transform:translateY(10px);transition:opacity .5s ease,transform .5s ease}
+
+  /* ---------------- 场景一：聊天 ---------------- */
+  #chat{position:absolute;left:340px;top:290px;width:1240px;height:500px;
+    border-radius:16px;background:#1a1a1d;border:1px solid var(--line);
+    display:flex;flex-direction:column;padding:0 0 22px;
+    transition:all 1.1s cubic-bezier(.3,0,.2,1)}
+  #chat.moved{left:120px;top:180px;width:760px;height:720px}
+  #chat.dim{opacity:.34;transform:scale(.94)}
+  .chat-hd{height:56px;display:flex;align-items:center;padding:0 24px;
+    border-bottom:1px solid var(--line);font-size:19px;color:var(--dim)}
+  /* width:fit-content 是必须的：flex 容器默认 align-items:stretch，不给宽度的话
+     每条气泡都被拉到 max-width，看着像一整块色条而不是对话 */
+  .bubble{margin:18px 26px 0;max-width:70%;width:fit-content;align-self:flex-start;
+    padding:13px 18px;border-radius:10px;
+    font-size:22px;line-height:1.55;background:#26262a}
+  .bubble.me{align-self:flex-end;background:#2f4a3c}
+  .bubble.ask{background:#2a2224;border:1px solid #4a2f2a;font-size:26px;color:#e6c9c2}
+
+  /* ---------------- 场景二：终端 ---------------- */
+  #tty{position:absolute;left:190px;top:200px;width:1540px;
+    border-radius:12px;background:#151517;border:1px solid var(--line);overflow:hidden}
+  .tty-hd{height:44px;display:flex;align-items:center;gap:9px;padding:0 18px;
+    background:#1d1d20;border-bottom:1px solid var(--line)}
+  .dot{width:12px;height:12px;border-radius:50%;background:#3a3a3e}
+  .tty-hd span{margin-left:12px;font:18px var(--mono);color:#7d7b76}
+  .tty-body{padding:26px 40px 30px;font:24px/1.78 var(--mono)}
+  .row{white-space:pre;margin-bottom:2px}
+  /* 标签列定宽对齐。选择器必须是 .row .k —— 行元素上没有 row 类，这一列就会全挤在一起 */
+  .row .k{display:inline-block;width:4em;color:#8f8d88}
+  .cmd{color:#e9e7e2}
+  .flag{color:#b9a06a}
+  .ok{color:#5f9e6e}
+</style>
+</head>
+<body>
+<div id="stage">
+  <div class="fade" id="chat">
+    <div class="chat-hd">示例研究中心 · 成果分享</div>
+    <div class="bubble fade" id="m0">你做的那个东西，发我看看？</div>
+    <div class="bubble me fade" id="m1">https://example.host/p/aavqeiR0wH0axEKRntQq</div>
+    <div class="bubble fade" id="m2">点不开，只有一行地址</div>
+    <div class="bubble ask fade" id="m3">？</div>
+  </div>
+
+  <div class="fade" id="tty" style="opacity:0">
+    <div class="tty-hd"><i class="dot"></i><i class="dot"></i><i class="dot"></i>
+      <span>share-doc-publish</span></div>
+    <div class="tty-body" id="ttyBody"></div>
+  </div>
+</div>
+
+<script>
+const q = (s) => document.querySelector(s);
+const stage = document.getElementById('stage');
+const params = new URLSearchParams(location.search);
+const SCENE = params.get('scene') || 'chat';
+const T = params.has('t') ? parseFloat(params.get('t')) : null;
+let timers = [];
+
+// ---------------------------------------------------------------- 终端场景
+// 每行自带 f。均分会造成「旁白讲登记时，上传那行才出现」。
+const TTY = [
+  { cls: 'cmd',  t: '$ python3 scripts/publish.py all ./doc.html \\' },
+  { cls: 'flag', t: '    --title "免费网页托管 2026"', f: 0.14 },
+  { cls: 'row',  k: '体检', t: '51.0 KB · 判定 ok', f: 0.22 },
+  { cls: 'row',  k: '上传', t: '① 页面节点 aavqeiR0wH0axEKRntQq', f: 0.36 },
+  { cls: 'row',  k: '发布', t: '② https://workbuddy.link/p/aavqeiR0wH0axEKRntQq', f: 0.52 },
+  { cls: 'ok',   t: 'ok  两跳完成', f: 0.82 },
+];
+
+const scenes = {
+  chat: {
+    init() {
+      // 确定性：需要随机量就在 init 里算好并固定，绝不放到 go() 里
+    },
+    steps: [
+      { f: 0.015, go: () => q('#chat').classList.add('in') },
+      { f: 0.06,  go: () => q('#m0').classList.add('in') },
+      { f: 0.14,  go: () => q('#m1').classList.add('in') },
+      { f: 0.26,  go: () => q('#m2').classList.add('in') },
+      { f: 0.46,  go: () => q('#m3').classList.add('in') },
+    ],
+  },
+
+  tty: {
+    init() {
+      const host = q('#ttyBody');
+      host.innerHTML = '';
+      TTY.forEach((l, i) => {
+        const n = document.createElement('div');
+        // 必须带 row 类：标签列对齐靠 `.row .k`，漏了它四列会挤成一团
+        n.className = 'fade row';
+        n.id = 'L' + i;
+        if (l.cls === 'cmd')  n.innerHTML = '<span class="cmdtxt">' + l.t + '</span>';
+        else if (l.cls === 'flag') n.innerHTML = '<span class="flag">' + l.t + '</span>';
+        else if (l.cls === 'row')  n.innerHTML = '<span class="k">' + l.k + '</span>' + l.t;
+        else n.innerHTML = '<span class="ok">' + l.t + '</span>';
+        host.appendChild(n);
+      });
+    },
+    steps: (() => {
+      // 首行要先进场，再开始打字——漏了这一步，第一行永远是透明的，
+      // 屏幕上第一个出现的是参数行，观众以为命令本来就从 --title 开始
+      const out = [{ f: 0, go: () => { q('#tty').style.opacity = 1; q('#L0').classList.add('in') } }];
+      TTY.forEach((l, i) => {
+        if (i === 0) return;                      // 首行走 typeCmd
+        out.push({
+          f: l.f,
+          go: () => {
+            const n = q('#L' + i);
+            n.classList.add('in');
+            // 静态跳转时文本要在这里补进去；播放时已由 typeCmd 写完
+            const el = n.querySelector('.cmdtxt');
+            if (el && !el.textContent) el.textContent = l.t;
+          },
+        });
+      });
+      return out;
+    })(),
+  },
+};
+
+// 首行逐字打字（只有 cmd 行，参数行整行出现 = 粘贴感）
+function typeCmd(cls, durMs, fromF) {
+  const el = q('#L0 .cmdtxt');
+  if (!el) return;
+  const full = TTY[0].t;
+  const n = full.length;
+  const step = Math.max(14, durMs / n);
+  for (let i = 0; i <= n; i++) {
+    timers.push(setTimeout(() => { el.textContent = full.slice(0, i) }, fromF + i * step));
+  }
+}
+
+window.play = (durMs) => {
+  timers.forEach(clearTimeout); timers = [];
+  for (const s of scenes[SCENE].steps) timers.push(setTimeout(s.go, s.f * durMs));
+  if (SCENE === 'tty') typeCmd(SCENE, durMs * 0.11, durMs * 0.02);
+  stage.style.setProperty('--breathe', durMs + 'ms');
+  stage.classList.add('playing');
+  // 终局留几秒一般还是静止的，这里补一个铺到尾的缓推（见 references/studio.md）
+  return durMs;
+};
+
+// ---------------------------------------------------------------- 启动
+function jumpTo(t) {
+  stage.classList.add('no-anim');
+  for (const s of scenes[SCENE].steps) if (s.f <= t) s.go();
+  if (SCENE === 'tty') {
+    const n = q('#L0 .cmdtxt');
+    if (n) n.textContent = TTY[0].t;          // 静态截图里命令打完了才看得出排版
+  }
+}
+
+scenes[SCENE].init();
+if (T !== null) jumpTo(T);
+
+document.fonts.ready.then(() => {
+  window.__ready = true;                       // 动作脚本等这个再 play()
+});
+</script>
+</body>
+</html>
