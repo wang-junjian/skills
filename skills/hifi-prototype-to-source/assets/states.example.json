@@ -1,0 +1,39 @@
+[
+  {
+    "id": "home-default",
+    "path": "/",
+    "actions": [],
+    "_comment": "默认态：只打开页面"
+  },
+  {
+    "id": "tab-second",
+    "path": "/module/demo",
+    "actions": [{ "clickText": "第二个页签", "exact": true }],
+    "_comment": "点击文本切换页签/按钮；exact=true 表示全文精确匹配"
+  },
+  {
+    "id": "dialog-open",
+    "path": "/module/demo",
+    "actions": [{ "clickRole": "button", "name": "新建" }],
+    "_comment": "按 ARIA role + 可访问名称点击（去掉前后空格）"
+  },
+  {
+    "id": "filled-form",
+    "path": "/module/demo",
+    "actions": [
+      { "clickRole": "button", "name": "新建" },
+      { "fill": { "selector": "input[placeholder='请输入名称']", "value": "测试任务" } },
+      { "press": "Tab" },
+      { "eval": "document.querySelector('.some-el')?.dispatchEvent(new MouseEvent('click', { bubbles: true }))" },
+      { "wait": 300 }
+    ],
+    "_comment": "支持的 action：click(选择器) / clickText / clickRole+name / hover / fill{selector,value} / press(键盘) / eval(JS) / wait(ms)；每步后默认等 settle=500ms，可用 settle 覆盖"
+  },
+  {
+    "id": "long-page-top",
+    "path": "/module/demo",
+    "actions": [],
+    "settle": 1200,
+    "_comment": "状态级 settle 覆盖最终稳定等待时间（毫秒）"
+  }
+]

@@ -1,0 +1,19 @@
+{
+  "name": "hifi-prototype-to-source-skill",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "高保真原型转源码技能包：保真度采集/比对/图标提取/脚手架初始化脚本",
+  "scripts": {
+    "serve:prototype": "node scripts/static-server.mjs",
+    "capture": "node scripts/capture.mjs",
+    "compare": "node scripts/compare.mjs",
+    "extract-icons": "node scripts/extract-icons.cjs",
+    "probe": "node scripts/probe-point.mjs"
+  },
+  "dependencies": {
+    "pixelmatch": "^7.1.0",
+    "pngjs": "^7.0.0",
+    "playwright-core": "^1.66.0"
+  }
+}
