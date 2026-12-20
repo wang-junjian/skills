@@ -1,6 +1,11 @@
 ---
 name: hifi-prototype-to-source
 description: 把只有打包产物（dist：压缩 JS bundle + CSS + images，无源码、无 sourcemap）的高保真前端原型还原成可维护的源码工程，并用像素级比对循环收敛到与原原型一致。目标框架可指定（默认 Vue 3 + TS + Element Plus，也支持 React + TS + Ant Design 等当前流行框架）；适用于「只有 dist / 压缩 bundle、需要恢复前端源码、要求页面与原原型完全一致」的场景。
+agent_created: true
+license: MIT
+metadata:
+  version: "0.1.0"
+  author: wang-junjian
 ---
 
 # 高保真原型转源码（bundle → 源码工程，框架可指定）

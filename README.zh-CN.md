@@ -31,6 +31,7 @@ ln -s "$PWD/skills/skill-authoring" ~/.workbuddy/skills/skill-authoring
 | [`ai-research-doc`](skills/ai-research-doc/SKILL.md) | 研究 / 复盘 / 论文解读 → 风格强制统一的零依赖单文件 HTML，手写 SVG 图表 |
 | [`ai-weekly`](skills/ai-weekly/SKILL.md) | 按九大主题生成 AI 行业周报，固定 Markdown 模板，可选生成 PDF 与封面 |
 | [`doc-desensitizer`](skills/doc-desensitizer/SKILL.md) | 本地脱敏 / 上传前扫描 / 占位符还原，把内部资料安全地交给外部智能体 |
+| [`hifi-prototype-to-source`](skills/hifi-prototype-to-source/SKILL.md) | 把只有 dist 打包产物的高保真原型还原成可维护源码工程，像素级比对收敛到与原原型一致（支持 Vue 3 / React 预设） |
 | [`okf-knowledge-base`](skills/okf-knowledge-base/SKILL.md) | 从代码库生成 OKF v0.2 知识库，校验链接并渲染离线知识图谱 |
 | [`open-source-ai-researcher`](skills/open-source-ai-researcher/SKILL.md) | 输入 GitHub URL，输出结构化项目档案（定位、场景、依赖、许可证） |
 | [`skill-authoring`](skills/skill-authoring/SKILL.md) | 创作、校验、发布 Agent Skills；搭建 marketplace；修复「装了但不触发」的技能 |
