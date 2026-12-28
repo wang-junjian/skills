@@ -56,6 +56,15 @@
       ]
     },
     {
+      "name": "hifi-prototype-to-source",
+      "description": "Restore a dist-only high-fidelity prototype into maintainable framework source (Vue 3 / React presets), converging pixel-perfect via compare loops.",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/hifi-prototype-to-source"
+      ]
+    },
+    {
       "name": "okf-knowledge-base",
       "description": "Generate Open Knowledge Format (OKF) v0.2 knowledge bundles from any codebase, with validation and an offline knowledge graph.",
       "source": "./",
