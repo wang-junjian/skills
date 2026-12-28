@@ -34,6 +34,7 @@ ln -s "$PWD/skills/skill-authoring" ~/.workbuddy/skills/skill-authoring
 | [`ai-weekly`](skills/ai-weekly/SKILL.md) | Weekly AI industry digest with nine themes, a fixed Markdown template and optional PDF cover |
 | [`doc-desensitizer`](skills/doc-desensitizer/SKILL.md) | Local-only sanitize / scan / rehydrate gateway before sharing internal docs with external agents |
 | [`hifi-prototype-to-source`](skills/hifi-prototype-to-source/SKILL.md) | Restore a dist-only high-fidelity prototype into maintainable framework source, converging pixel-perfect via compare loops (Vue 3 / React presets) |
+| [`md-to-html-series`](skills/md-to-html-series/SKILL.md) | Turn a set of Markdown documents into a zero-dependency, light single-file HTML series: static Mermaid SVG, zoomable diagrams, optional navigation index |
 | [`okf-knowledge-base`](skills/okf-knowledge-base/SKILL.md) | Generate OKF v0.2 knowledge bundles from a codebase; validate links and render an offline knowledge graph |
 | [`open-source-ai-researcher`](skills/open-source-ai-researcher/SKILL.md) | Turn a GitHub URL into a structured project record (positioning, use cases, dependencies, license) |
 | [`skill-authoring`](skills/skill-authoring/SKILL.md) | Author, lint and publish Agent Skills; set up a marketplace; fix a skill that never triggers |

@@ -81,6 +81,15 @@
       "skills": [
         "./skills/web-demo-video"
       ]
+    },
+    {
+      "name": "md-to-html-series",
+      "description": "Turn a set of Markdown documents into a zero-dependency, light-themed single-file HTML series with pre-rendered static Mermaid SVG, zoomable diagrams, sidebar TOC and an optional navigation index.",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/md-to-html-series"
+      ]
     }
   ]
 }
